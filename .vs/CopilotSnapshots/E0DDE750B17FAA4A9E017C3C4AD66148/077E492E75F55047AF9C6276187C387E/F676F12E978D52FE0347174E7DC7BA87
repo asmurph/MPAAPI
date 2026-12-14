@@ -1,0 +1,74 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MPAAPI.Data;
+using MPAAPI.Models;
+
+namespace MPAAPI.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class CasesController(AppDbContext dbContext) : ControllerBase
+{
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<CaseRecord>>> GetAll(CancellationToken cancellationToken)
+    {
+        var items = await dbContext.Cases.AsNoTracking().ToListAsync(cancellationToken);
+        return Ok(items);
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<CaseRecord>> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var item = await dbContext.Cases.AsNoTracking().FirstOrDefaultAsync(x => x.CaseId == id, cancellationToken);
+        return item is null ? NotFound() : Ok(item);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<CaseRecord>> Create(CaseRecord model, CancellationToken cancellationToken)
+    {
+        if (model.CaseId == Guid.Empty)
+        {
+            model.CaseId = Guid.NewGuid();
+        }
+
+        dbContext.Cases.Add(model);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return CreatedAtAction(nameof(GetById), new { id = model.CaseId }, model);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Update(Guid id, CaseRecord model, CancellationToken cancellationToken)
+    {
+        if (id != model.CaseId)
+        {
+            return BadRequest("Route id and payload CaseId must match.");
+        }
+
+        var exists = await dbContext.Cases.AnyAsync(x => x.CaseId == id, cancellationToken);
+        if (!exists)
+        {
+            return NotFound();
+        }
+
+        dbContext.Entry(model).State = EntityState.Modified;
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        var item = await dbContext.Cases.FirstOrDefaultAsync(x => x.CaseId == id, cancellationToken);
+        if (item is null)
+        {
+            return NotFound();
+        }
+
+        dbContext.Cases.Remove(item);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return NoContent();
+    }
+}

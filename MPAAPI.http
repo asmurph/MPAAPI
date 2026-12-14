@@ -1,0 +1,6 @@
+@MPAAPI_HostAddress = http://localhost:5137
+
+GET {{MPAAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

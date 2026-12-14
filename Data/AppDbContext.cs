@@ -1,0 +1,71 @@
+using Microsoft.EntityFrameworkCore;
+using MPAAPI.Models;
+
+namespace MPAAPI.Data;
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<CaseRecord> Cases => Set<CaseRecord>();
+    public DbSet<CaseVersion> CasesVersions => Set<CaseVersion>();
+    public DbSet<Attachment> Attachments => Set<Attachment>();
+    public DbSet<CaseFileVersion> CaseFileVersions => Set<CaseFileVersion>();
+    public DbSet<CaseSubmissionHistory> CaseSubmissionHistory => Set<CaseSubmissionHistory>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<CaseRecord>(entity =>
+        {
+            entity.ToTable("Cases", "dbo");
+            entity.HasKey(x => x.CaseId);
+            entity.HasIndex(x => x.CaseNumber).IsUnique();
+            entity.Property(x => x.RowVersion).IsRowVersion();
+            entity.Property(x => x.WorkRVU).HasPrecision(18, 3);
+            entity.Property(x => x.PERVU).HasPrecision(18, 3);
+            entity.Property(x => x.MPRVU).HasPrecision(18, 3);
+        });
+
+        modelBuilder.Entity<CaseVersion>(entity =>
+        {
+            entity.ToTable("CasesVersions", "dbo");
+            entity.HasKey(x => x.CaseVersionId);
+            entity.HasIndex(x => new { x.CaseId, x.VersionNumber }).IsUnique();
+            entity.HasOne(x => x.Case)
+                .WithMany(x => x.Versions)
+                .HasForeignKey(x => x.CaseId);
+        });
+
+        modelBuilder.Entity<Attachment>(entity =>
+        {
+            entity.ToTable("Attachments", "dbo");
+            entity.HasKey(x => x.AttachmentId);
+            entity.HasOne(x => x.Case)
+                .WithMany(x => x.Attachments)
+                .HasForeignKey(x => x.CaseId);
+        });
+
+        modelBuilder.Entity<CaseFileVersion>(entity =>
+        {
+            entity.ToTable("CaseFileVersions", "dbo");
+            entity.HasKey(x => x.CaseFileVersionId);
+            entity.HasIndex(x => new { x.AttachmentId, x.FileVersionNumber }).IsUnique();
+            entity.HasOne(x => x.Attachment)
+                .WithMany(x => x.FileVersions)
+                .HasForeignKey(x => x.AttachmentId);
+        });
+
+        modelBuilder.Entity<CaseSubmissionHistory>(entity =>
+        {
+            entity.ToTable("CaseSubmissionHistory", "dbo");
+            entity.HasKey(x => x.SubmissionEventId);
+
+            entity.HasOne(x => x.Case)
+                .WithMany(x => x.SubmissionEvents)
+                .HasForeignKey(x => x.CaseId);
+
+            entity.HasOne(x => x.CaseVersion)
+                .WithMany()
+                .HasForeignKey(x => new { x.CaseId, x.CaseVersionNumber })
+                .HasPrincipalKey(x => new { x.CaseId, x.VersionNumber });
+        });
+    }
+}
