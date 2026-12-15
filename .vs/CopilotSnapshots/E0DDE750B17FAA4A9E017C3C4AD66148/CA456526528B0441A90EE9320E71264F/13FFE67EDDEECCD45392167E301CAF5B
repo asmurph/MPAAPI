@@ -1,0 +1,45 @@
+﻿using Microsoft.AspNetCore.Authentication.Negotiate;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Hosting;
+using MPAAPI.Configuration;
+
+namespace MPAAPI.Extensions;
+
+public static class AuthenticationExtensions
+{
+    public static IServiceCollection AddLdapAuthenticationAndAuthorization(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var isDevelopment = string.Equals(
+            configuration["ASPNETCORE_ENVIRONMENT"],
+            Environments.Development,
+            StringComparison.OrdinalIgnoreCase);
+
+        var settings = configuration
+            .GetSection(LdapAuthSettings.SectionName)
+            .Get<LdapAuthSettings>() ?? new LdapAuthSettings();
+
+        services
+            .AddAuthentication(NegotiateDefaults.AuthenticationScheme)
+            .AddNegotiate();
+
+        services.AddAuthorization(options =>
+        {
+            if (settings.RequireAuthenticatedUser && !isDevelopment)
+            {
+                options.FallbackPolicy = new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .Build();
+            }
+
+            if (!string.IsNullOrWhiteSpace(settings.DomainAdminsGroup))
+            {
+                options.AddPolicy(settings.DomainAdminsPolicyName, policy =>
+                    policy.RequireRole(settings.DomainAdminsGroup));
+            }
+        });
+
+        return services;
+    }
+}

@@ -12,6 +12,22 @@ public sealed class CaseRecord
     public string? RequestType { get; set; }
     public string? Priority { get; set; }
     public string? WorkType { get; set; }
+    public string? CaseTitle { get; set; }
+    public string? RequestSource { get; set; }
+    public DateOnly? DateReceived { get; set; }
+    public string? RequestedBy { get; set; }
+    public string? CodeMode { get; set; }
+    public string? Manufacturer { get; set; }
+    public string? ProductName { get; set; }
+    public string? SiteOfService { get; set; }
+    public bool? Urgent { get; set; }
+    public bool? ClinicalJudgment { get; set; }
+    public bool? NovelTechnology { get; set; }
+    public bool? MethodologyChanges { get; set; }
+    public string? RoutingRationale { get; set; }
+    public bool? NotifyTeams { get; set; }
+    public bool? LockRouting { get; set; }
+    public string? IssueSummary { get; set; }
     public string? CptHcpcsCode { get; set; }
     public string? Descriptor { get; set; }
     public string? ParentheticalCptInstruction { get; set; }
@@ -60,6 +76,7 @@ public sealed class CaseRecord
     public byte[] RowVersion { get; set; } = [];
 
     public ICollection<CaseVersion> Versions { get; set; } = new List<CaseVersion>();
+    public ICollection<CaseWorkPortion> WorkPortions { get; set; } = new List<CaseWorkPortion>();
     public ICollection<Attachment> Attachments { get; set; } = new List<Attachment>();
     public ICollection<CaseSubmissionHistory> SubmissionEvents { get; set; } = new List<CaseSubmissionHistory>();
 }

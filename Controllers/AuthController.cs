@@ -1,34 +1,29 @@
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MPAAPI.Services;
 
 namespace MPAAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class AuthController : ControllerBase
+public sealed class AuthController(IJwtTokenService jwtTokenService) : ControllerBase
 {
     [AllowAnonymous]
-    [HttpGet("login")]
-    public IActionResult Login([FromQuery] string? returnUrl = null)
+    [HttpPost("token")]
+    public IActionResult CreateToken(CreateTokenRequest request)
     {
-        if (User.Identity?.IsAuthenticated == true)
+        if (string.IsNullOrWhiteSpace(request.Username))
         {
-            var target = string.IsNullOrWhiteSpace(returnUrl) ? "/swagger" : returnUrl;
-
-            if (Url.IsLocalUrl(target))
-            {
-                return LocalRedirect(target);
-            }
-
-            return Redirect("/swagger");
+            return BadRequest("Username is required.");
         }
 
-        var callbackUrl = Url.Action(nameof(Login), values: new { returnUrl }) ?? "/api/auth/login";
-        return Challenge(
-            new AuthenticationProperties { RedirectUri = callbackUrl },
-            [NegotiateDefaults.AuthenticationScheme]);
+        var (token, expiresAt) = jwtTokenService.Create(request.Username);
+
+        return Ok(new
+        {
+            Token = token,
+            ExpiresAt = expiresAt
+        });
     }
 
     [Authorize]
@@ -43,4 +38,6 @@ public sealed class AuthController : ControllerBase
             SubmitCompletedEndpoint = "/api/cases/{caseId}/submit/completed"
         });
     }
+
+    public sealed record CreateTokenRequest(string Username);
 }

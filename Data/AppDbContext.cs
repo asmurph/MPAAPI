@@ -10,6 +10,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Attachment> Attachments => Set<Attachment>();
     public DbSet<CaseFileVersion> CaseFileVersions => Set<CaseFileVersion>();
     public DbSet<CaseSubmissionHistory> CaseSubmissionHistory => Set<CaseSubmissionHistory>();
+    public DbSet<CaseWorkPortion> CaseWorkPortions => Set<CaseWorkPortion>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -18,10 +19,21 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.ToTable("Cases", "dbo");
             entity.HasKey(x => x.CaseId);
             entity.HasIndex(x => x.CaseNumber).IsUnique();
+            entity.Property(x => x.CaseNumber).ValueGeneratedOnAdd();
             entity.Property(x => x.RowVersion).IsRowVersion();
             entity.Property(x => x.WorkRVU).HasPrecision(18, 3);
             entity.Property(x => x.PERVU).HasPrecision(18, 3);
             entity.Property(x => x.MPRVU).HasPrecision(18, 3);
+        });
+
+        modelBuilder.Entity<CaseWorkPortion>(entity =>
+        {
+            entity.ToTable("CaseWorkPortions", "dbo");
+            entity.HasKey(x => new { x.CaseId, x.PortionNumber });
+            entity.HasOne<CaseRecord>()
+                .WithMany(x => x.WorkPortions)
+                .HasForeignKey(x => x.CaseId);
+            entity.Property(x => x.AssignedTeam).HasMaxLength(200);
         });
 
         modelBuilder.Entity<CaseVersion>(entity =>

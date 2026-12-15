@@ -164,7 +164,6 @@ C:\Projects\MPAAPI\obj\Debug\net9.0\staticwebassets.build.json.cache
 C:\Projects\MPAAPI\obj\Debug\net9.0\staticwebassets.development.json
 C:\Projects\MPAAPI\obj\Debug\net9.0\staticwebassets.build.endpoints.json
 C:\Projects\MPAAPI\obj\Debug\net9.0\swae.build.ex.cache
-C:\Projects\MPAAPI\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 C:\Projects\MPAAPI\obj\Debug\net9.0\MPAAPI.csproj.Up2Date
 C:\Projects\MPAAPI\obj\Debug\net9.0\MPAAPI.dll
 C:\Projects\MPAAPI\obj\Debug\net9.0\refint\MPAAPI.dll
@@ -174,3 +173,5 @@ C:\Projects\MPAAPI\obj\Debug\net9.0\ref\MPAAPI.dll
 C:\Projects\MPAAPI\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.Negotiate.dll
 C:\Projects\MPAAPI\bin\Debug\net9.0\Microsoft.AspNetCore.Connections.Abstractions.dll
 C:\Projects\MPAAPI\bin\Debug\net9.0\Microsoft.Extensions.Features.dll
+C:\Projects\MPAAPI\obj\Debug\net9.0\MPAAPI.sourcelink.json
+C:\Projects\MPAAPI\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
