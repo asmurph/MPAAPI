@@ -212,6 +212,175 @@
         }
       }
     },
+    "/api/cases/{id}/draft": {
+      "get": {
+        "tags": [
+          "CaseDrafts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "CaseDrafts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftData"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftData"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftData"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/cases/drafts": {
+      "post": {
+        "tags": [
+          "CaseDrafts"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftData"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftData"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftData"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/cases/{id}/draft/attachments": {
+      "post": {
+        "tags": [
+          "CaseDrafts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/cases/{id}/draft/attachments/{attachmentId}": {
+      "delete": {
+        "tags": [
+          "CaseDrafts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "attachmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/CaseFileVersions": {
       "get": {
         "tags": [
@@ -852,6 +1021,239 @@
           }
         }
       }
+    },
+    "/api/StaffDropDowns/cmd-research-analysts": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/cmds-staff": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/medical-policy-specialists": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/medical-research-consultants": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/nurses-staff": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/pricing-staff": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/business-analysts": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/{category}/{id}": {
+      "get": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/StaffDropDowns/{category}": {
+      "post": {
+        "tags": [
+          "StaffDropDowns"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -987,6 +1389,71 @@
             "nullable": true
           },
           "workType": {
+            "type": "string",
+            "nullable": true
+          },
+          "caseTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestSource": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateReceived": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "requestedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "codeMode": {
+            "type": "string",
+            "nullable": true
+          },
+          "manufacturer": {
+            "type": "string",
+            "nullable": true
+          },
+          "productName": {
+            "type": "string",
+            "nullable": true
+          },
+          "siteOfService": {
+            "type": "string",
+            "nullable": true
+          },
+          "urgent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "clinicalJudgment": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "novelTechnology": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "methodologyChanges": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "routingRationale": {
+            "type": "string",
+            "nullable": true
+          },
+          "notifyTeams": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "lockRouting": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "issueSummary": {
             "type": "string",
             "nullable": true
           },
@@ -1180,6 +1647,13 @@
             },
             "nullable": true
           },
+          "workPortions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CaseWorkPortion"
+            },
+            "nullable": true
+          },
           "attachments": {
             "type": "array",
             "items": {
@@ -1282,10 +1756,220 @@
         },
         "additionalProperties": false
       },
+      "CaseWorkPortion": {
+        "type": "object",
+        "properties": {
+          "caseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "portionNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assignedTeam": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignedStaff": {
+            "type": "string",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateTokenRequest": {
         "type": "object",
         "properties": {
           "username": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DraftData": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestType": {
+            "type": "string",
+            "nullable": true
+          },
+          "workType": {
+            "type": "string",
+            "nullable": true
+          },
+          "priority": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestSource": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateReceived": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "assignee": {
+            "type": "string",
+            "nullable": true
+          },
+          "codeMode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptor": {
+            "type": "string",
+            "nullable": true
+          },
+          "parenthetical": {
+            "type": "string",
+            "nullable": true
+          },
+          "manufacturer": {
+            "type": "string",
+            "nullable": true
+          },
+          "product": {
+            "type": "string",
+            "nullable": true
+          },
+          "siteOfService": {
+            "type": "string",
+            "nullable": true
+          },
+          "effectiveDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "jurisdiction": {
+            "type": "string",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "assigneeTeam": {
+            "type": "string",
+            "nullable": true
+          },
+          "initialStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "urgent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "routing": {
+            "$ref": "#/components/schemas/RoutingData"
+          },
+          "notifyTeams": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "lockRouting": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "issueSummary": {
+            "type": "string",
+            "nullable": true
+          },
+          "comparatorCodes": {
+            "type": "string",
+            "nullable": true
+          },
+          "specialInstructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "workPortions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortionData"
+            },
+            "nullable": true
+          },
+          "rowVersion": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PortionData": {
+        "type": "object",
+        "properties": {
+          "portionNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assignedTeam": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignedStaff": {
+            "type": "string",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RoutingData": {
+        "type": "object",
+        "properties": {
+          "clinicalJudgment": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "novelTechnology": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "methodologyChanges": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "rationale": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StaffRequest": {
+        "type": "object",
+        "properties": {
+          "staffName": {
+            "type": "string",
+            "nullable": true
+          },
+          "staName": {
             "type": "string",
             "nullable": true
           }

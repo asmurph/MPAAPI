@@ -3,16 +3,44 @@
   "WorkspaceRootPath": "C:\\Projects\\MPAAPI\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\businessanalyst.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\businessanalyst.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\cmdresearchanalyststaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\cmdresearchanalyststaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\cmdsstaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\cmdsstaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\medicalpolicyspecialist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\medicalpolicyspecialist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\medicalresearchconsultant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\medicalresearchconsultant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\nursesstaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\nursesstaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\models\\pricingstaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:models\\pricingstaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\controllers\\staffdropdownscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:controllers\\staffdropdownscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\controllers\\casescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:controllers\\casescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\controllers\\casescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|solutionrelative:controllers\\casescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5FBA349F-9CF3-47D4-82A7-54E07CBBDCCD}|MPAAPI.csproj|c:\\projects\\mpaapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,32 +67,123 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "BusinessAnalyst.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\BusinessAnalyst.cs",
+              "RelativeDocumentMoniker": "Models\\BusinessAnalyst.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\BusinessAnalyst.cs",
+              "RelativeToolTip": "Models\\BusinessAnalyst.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:29:46.573Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CMDResearchAnalystStaff.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\CMDResearchAnalystStaff.cs",
+              "RelativeDocumentMoniker": "Models\\CMDResearchAnalystStaff.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\CMDResearchAnalystStaff.cs",
+              "RelativeToolTip": "Models\\CMDResearchAnalystStaff.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:29:40.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CMDsStaff.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\CMDsStaff.cs",
+              "RelativeDocumentMoniker": "Models\\CMDsStaff.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\CMDsStaff.cs",
+              "RelativeToolTip": "Models\\CMDsStaff.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:29:36.265Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MedicalPolicySpecialist.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\MedicalPolicySpecialist.cs",
+              "RelativeDocumentMoniker": "Models\\MedicalPolicySpecialist.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\MedicalPolicySpecialist.cs",
+              "RelativeToolTip": "Models\\MedicalPolicySpecialist.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:29:32.477Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MedicalResearchConsultant.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\MedicalResearchConsultant.cs",
+              "RelativeDocumentMoniker": "Models\\MedicalResearchConsultant.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\MedicalResearchConsultant.cs",
+              "RelativeToolTip": "Models\\MedicalResearchConsultant.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:29:28.679Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "NursesStaff.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\NursesStaff.cs",
+              "RelativeDocumentMoniker": "Models\\NursesStaff.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\NursesStaff.cs",
+              "RelativeToolTip": "Models\\NursesStaff.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T19:28:50.177Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PricingStaff.cs",
+              "DocumentMoniker": "C:\\Projects\\MPAAPI\\Models\\PricingStaff.cs",
+              "RelativeDocumentMoniker": "Models\\PricingStaff.cs",
+              "ToolTip": "C:\\Projects\\MPAAPI\\Models\\PricingStaff.cs",
+              "RelativeToolTip": "Models\\PricingStaff.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T19:29:11.631Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "StaffDropDownsController.cs",
               "DocumentMoniker": "C:\\Projects\\MPAAPI\\Controllers\\StaffDropDownsController.cs",
               "RelativeDocumentMoniker": "Controllers\\StaffDropDownsController.cs",
               "ToolTip": "C:\\Projects\\MPAAPI\\Controllers\\StaffDropDownsController.cs",
               "RelativeToolTip": "Controllers\\StaffDropDownsController.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAADwv08AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIcAAAAAAAAAAIAwwJcAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T15:15:53.394Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Projects\\MPAAPI\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
               "ToolTip": "C:\\Projects\\MPAAPI\\Data\\AppDbContext.cs",
               "RelativeToolTip": "Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-21T15:08:21.272Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 9,
               "Title": "CasesController.cs",
               "DocumentMoniker": "C:\\Projects\\MPAAPI\\Controllers\\CasesController.cs",
               "RelativeDocumentMoniker": "Controllers\\CasesController.cs",
@@ -72,12 +191,11 @@
               "RelativeToolTip": "Controllers\\CasesController.cs",
               "ViewState": "AgIAAGwAAAAAAAAAAADwv5MAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T19:57:27.391Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T19:57:27.391Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 12,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\Projects\\MPAAPI\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
@@ -85,12 +203,11 @@
               "RelativeToolTip": "Controllers\\AuthController.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAACQAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T19:50:22.505Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T19:50:22.505Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 11,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Projects\\MPAAPI\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
@@ -98,12 +215,11 @@
               "RelativeToolTip": "appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-14T19:41:56.51Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T19:41:56.51Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 10,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Projects\\MPAAPI\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -111,8 +227,7 @@
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAwwGIAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T18:32:39.852Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T18:32:39.852Z"
             }
           ]
         }

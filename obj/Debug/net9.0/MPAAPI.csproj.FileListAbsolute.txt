@@ -174,4 +174,5 @@ C:\Projects\MPAAPI\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.Negotiat
 C:\Projects\MPAAPI\bin\Debug\net9.0\Microsoft.AspNetCore.Connections.Abstractions.dll
 C:\Projects\MPAAPI\bin\Debug\net9.0\Microsoft.Extensions.Features.dll
 C:\Projects\MPAAPI\obj\Debug\net9.0\MPAAPI.sourcelink.json
+C:\Projects\MPAAPI\bin\Debug\net9.0\System.Formats.Asn1.dll
 C:\Projects\MPAAPI\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

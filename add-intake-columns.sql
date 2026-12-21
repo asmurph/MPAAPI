@@ -31,4 +31,7 @@ BEGIN
     );
 END;
 
+IF COL_LENGTH('dbo.CaseWorkPortions', 'AssignedStaff') IS NULL
+    ALTER TABLE dbo.CaseWorkPortions ADD AssignedStaff nvarchar(200) NULL;
+
 COMMIT TRANSACTION;

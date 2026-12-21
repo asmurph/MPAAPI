@@ -76,7 +76,7 @@ public sealed class CaseDraftsController(AppDbContext db) : ControllerBase
 
     [HttpPost("{id:guid}/draft/attachments")]
     [RequestSizeLimit(26 * 1024 * 1024)]
-    public async Task<IActionResult> Upload(Guid id, [FromForm] IFormFile file, CancellationToken cancellationToken)
+    public async Task<IActionResult> Upload(Guid id, IFormFile file, CancellationToken cancellationToken)
     {
         var item = await db.Cases.AsNoTracking().FirstOrDefaultAsync(x => x.CaseId == id, cancellationToken);
         if (item is null) return NotFound();
@@ -183,6 +183,7 @@ public sealed class CaseDraftsController(AppDbContext db) : ControllerBase
                 item.WorkPortions.Add(existing);
             }
             existing.AssignedTeam = portion.AssignedTeam;
+            existing.AssignedStaff = portion.AssignedStaff;
             existing.DueDate = portion.DueDate;
         }
     }
@@ -206,7 +207,7 @@ public sealed class CaseDraftsController(AppDbContext db) : ControllerBase
             Routing = new RoutingData { ClinicalJudgment = item.ClinicalJudgment, NovelTechnology = item.NovelTechnology, MethodologyChanges = item.MethodologyChanges, Rationale = item.RoutingRationale },
             NotifyTeams = item.NotifyTeams, LockRouting = item.LockRouting, IssueSummary = item.IssueSummary,
             ComparatorCodes = item.ComparatorCodes, SpecialInstructions = item.SpecialInstructions,
-            WorkPortions = item.WorkPortions.Select(x => new PortionData { PortionNumber = x.PortionNumber, AssignedTeam = x.AssignedTeam, DueDate = x.DueDate }).ToList()
+            WorkPortions = item.WorkPortions.Select(x => new PortionData { PortionNumber = x.PortionNumber, AssignedTeam = x.AssignedTeam, AssignedStaff = x.AssignedStaff, DueDate = x.DueDate }).ToList()
         }
     };
 
@@ -254,6 +255,7 @@ public sealed class CaseDraftsController(AppDbContext db) : ControllerBase
     {
         public int PortionNumber { get; set; }
         public string? AssignedTeam { get; set; }
+        public string? AssignedStaff { get; set; }
         public DateOnly? DueDate { get; set; }
     }
 }

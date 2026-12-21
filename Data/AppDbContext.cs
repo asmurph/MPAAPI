@@ -22,6 +22,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<CMDResearchAnalystStaff>().ToTable("CMDResearchAnalystStaff", "dbo");
+        modelBuilder.Entity<CMDsStaff>().ToTable("CMDsStaff", "dbo");
+        modelBuilder.Entity<MedicalPolicySpecialist>().ToTable("MedicalPolicySpecialist", "dbo");
+        modelBuilder.Entity<MedicalResearchConsultant>().ToTable("MedicalResearchConsultant", "dbo");
+        modelBuilder.Entity<NursesStaff>().ToTable("NursesStaff", "dbo");
+        modelBuilder.Entity<PricingStaff>().ToTable("PricingStaff", "dbo");
+        modelBuilder.Entity<BusinessAnalyst>().ToTable("BusinessAnalyst", "dbo");
+
         modelBuilder.Entity<CaseRecord>(entity =>
         {
             entity.ToTable("Cases", "dbo");
@@ -42,6 +50,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 .WithMany(x => x.WorkPortions)
                 .HasForeignKey(x => x.CaseId);
             entity.Property(x => x.AssignedTeam).HasMaxLength(200);
+            entity.Property(x => x.AssignedStaff).HasMaxLength(200);
         });
 
         modelBuilder.Entity<CaseVersion>(entity =>

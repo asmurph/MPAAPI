@@ -3,315 +3,189 @@ using Microsoft.EntityFrameworkCore;
 using MPAAPI.Data;
 using MPAAPI.Models;
 
-namespace MPAAPI.Controllers
+namespace MPAAPI.Controllers;
 
+[ApiController]
+[Route("api/[controller]")]
+public sealed class StaffDropDownsController(AppDbContext dbContext) : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class StaffDropDownsController(AppDbContext dbContext) : ControllerBase
+    [HttpGet("cmd-research-analysts")]
+    public Task<IActionResult> GetCMDResearchAnalysts(CancellationToken cancellationToken)
+        => GetAll("cmd-research-analysts", cancellationToken);
 
+    [HttpGet("cmds-staff")]
+    public Task<IActionResult> GetCMDsStaff(CancellationToken cancellationToken)
+        => GetAll("cmds-staff", cancellationToken);
+
+    [HttpGet("medical-policy-specialists")]
+    public Task<IActionResult> GetMedicalPolicySpecialists(CancellationToken cancellationToken)
+        => GetAll("medical-policy-specialists", cancellationToken);
+
+    [HttpGet("medical-research-consultants")]
+    public Task<IActionResult> GetMedicalResearchConsultants(CancellationToken cancellationToken)
+        => GetAll("medical-research-consultants", cancellationToken);
+
+    [HttpGet("nurses-staff")]
+    public Task<IActionResult> GetNursesStaff(CancellationToken cancellationToken)
+        => GetAll("nurses-staff", cancellationToken);
+
+    [HttpGet("pricing-staff")]
+    public Task<IActionResult> GetPricingStaff(CancellationToken cancellationToken)
+        => GetAll("pricing-staff", cancellationToken);
+
+    [HttpGet("business-analysts")]
+    public Task<IActionResult> GetBusinessAnalysts(CancellationToken cancellationToken)
+        => GetAll("business-analysts", cancellationToken);
+
+    [HttpGet("{category}/{id:int}")]
+    public async Task<IActionResult> GetById(string category, int id, CancellationToken cancellationToken)
     {
-        // Existing dropdown endpoints
-        [HttpGet("cmd-research-analysts")]
-        public Task<IActionResult> GetCMDResearchAnalysts(CancellationToken ct) => GetAll("cmd-research-analysts", ct);
-
-        [HttpGet("cmds-staff")]
-        public Task<IActionResult> GetCMDsStaff(CancellationToken ct) => GetAll("cmds-staff", ct);
-
-        [HttpGet("medical-policy-specialists")]
-        public Task<IActionResult> GetMedicalPolicySpecialists(CancellationToken ct) => GetAll("medical-policy-specialists", ct);
-
-            GetAll("medical-policy-specialists", ct);
-
-        [HttpGet("medical-research-consultants")]
-        public Task<IActionResult> GetMedicalResearchConsultants(CancellationToken ct) => GetAll("medical-research-consultants", ct);   
-
-        public Task<IActionResult> GetMedicalResearchConsultants( CancellationToken ct) => GetAll("medical-research-consultants", ct);
-
-        [HttpGet("nurses-staff")]
-        public Task<IActionResult> GetNursesStaff(CancellationToken ct) => GetAll("nurses-staff", ct);
-
-        [HttpGet("pricing-staff")]
-        public Task<IActionResult> GetPricingStaff(CancellationToken ct) => GetAll("pricing-staff", ct);            
-
-        [HttpGet("business-analysts")]
-        public Task<IActionResult> GetBusinessAnalysts(CancellationToken ct) => GetAll("business-analysts", ct);
-
-        // Generic CRUD endpoints
-
-        [HttpGet("{category}/{id:int}")]
-        public async Task<IActionResult> GetById(string category, int id, CancellationToken ct)
+        var set = GetSet(category);
+        if (set is null)
         {
-            var set = GetSet(category);
-            if (set == null) return NotFound("Unknown staff category.");
-            var staff = await set.FindAsync(new object[] { id }, ct);
-            return staff == null ? NotFound() : Ok(staff);
+            return NotFound("Unknown staff category.");
         }
 
-        [HttpPost("{category}")]
-        public async Task<IActionResult> Create(string category,[FromBody] StaffRequest request,CancellationToken ct)
-        {
+        var staff = await set.AsNoTracking()
+            .FirstOrDefaultAsync(entity => EF.Property<int>(entity, "StaffId") == id, cancellationToken);
 
-            var set = GetSet(category);
-
-            if (set == null) return NotFound("Unknown staff category.");
-
-            if (string.IsNullOrWhiteSpace(request.StaffName))
-
-                return BadRequest("StaffName is required.");
-
-            var entity = CreateEntity(category, request);
-
-            if (entity == null) return NotFound();
-
-            dbContext.Add(entity);
-
-            await dbContext.SaveChangesAsync(ct);
-
-            var id = (int)dbContext.Entry(entity)
-
-                .Property("StaffId").CurrentValue!;
-
-            return CreatedAtAction(
-
-                nameof(GetById),
-
-                new { category, id },
-
-                entity);
-
-        }
-
-        [HttpPut("{category}/{id:int}")]
-
-        public async Task<IActionResult> Update(
-
-            string category,
-
-            int id,
-
-            [FromBody] StaffRequest request,
-
-            CancellationToken ct)
-
-        {
-
-            var set = GetSet(category);
-
-            if (set == null) return NotFound("Unknown staff category.");
-
-            if (string.IsNullOrWhiteSpace(request.StaffName))
-
-                return BadRequest("StaffName is required.");
-
-            var entity = await set.FindAsync(
-
-                new object[] { id }, ct);
-
-            if (entity == null) return NotFound();
-
-            dbContext.Entry(entity)
-
-                .Property("StaffName")
-
-                .CurrentValue = request.StaffName.Trim();
-
-            if (category.Equals(
-
-                "pricing-staff",
-
-                StringComparison.OrdinalIgnoreCase))
-
-            {
-
-                dbContext.Entry(entity)
-
-                    .Property("JobTitle")
-
-                    .CurrentValue = request.JobTitle;
-
-            }
-
-            await dbContext.SaveChangesAsync(ct);
-
-            return Ok(entity);
-
-        }
-
-        [HttpDelete("{category}/{id:int}")]
-
-        public async Task<IActionResult> Delete(
-
-            string category, int id, CancellationToken ct)
-
-        {
-
-            var set = GetSet(category);
-
-            if (set == null) return NotFound("Unknown staff category.");
-
-            var entity = await set.FindAsync(
-
-                new object[] { id }, ct);
-
-            if (entity == null) return NotFound();
-
-            dbContext.Remove(entity);
-
-            await dbContext.SaveChangesAsync(ct);
-
-            return NoContent();
-
-        }
-
-        private async Task<IActionResult> GetAll(
-
-            string category, CancellationToken ct)
-
-        {
-
-            var set = GetSet(category);
-
-            if (set == null) return NotFound();
-
-            var items = await set.AsNoTracking().ToListAsync(ct);
-
-            return Ok(items);
-
-        }
-
-        private IQueryable<object>? GetSet(string category) =>
-
-            category.ToLowerInvariant() switch
-
-            {
-
-                "cmd-research-analysts" =>
-
-                    dbContext.CMDResearchAnalystStaff,
-
-                "cmds-staff" =>
-
-                    dbContext.CMDsStaff,
-
-                "medical-policy-specialists" =>
-
-                    dbContext.MedicalPolicySpecialists,
-
-                "medical-research-consultants" =>
-
-                    dbContext.MedicalResearchConsultants,
-
-                "nurses-staff" =>
-
-                    dbContext.NursesStaff,
-
-                "pricing-staff" =>
-
-                    dbContext.PricingStaff,
-
-                "business-analysts" =>
-
-                    dbContext.Set<BusinessAnalyst>(),
-
-                _ => null
-
-            };
-
-        private object? CreateEntity(
-
-            string category, StaffRequest request) =>
-
-            category.ToLowerInvariant() switch
-
-            {
-
-                "cmd-research-analysts" =>
-
-                    new CMDResearchAnalystStaff
-
-                    {
-
-                        StaffName = request.StaffName.Trim()
-
-                    },
-
-                "cmds-staff" =>
-
-                    new CMDsStaff
-
-                    {
-
-                        StaffName = request.StaffName.Trim()
-
-                    },
-
-                "medical-policy-specialists" =>
-
-                    new MedicalPolicySpecialist
-
-                    {
-
-                        StaffName = request.StaffName.Trim()
-
-                    },
-
-                "medical-research-consultants" =>
-
-                    new MedicalResearchConsultant
-
-                    {
-
-                        StaffName = request.StaffName.Trim()
-
-                    },
-
-                "nurses-staff" =>
-
-                    new NursesStaff
-
-                    {
-
-                        StaffName = request.StaffName.Trim()
-
-                    },
-
-                "pricing-staff" =>
-
-                    new PricingStaff
-
-                    {
-
-                        StaffName = request.StaffName.Trim(),
-
-                        JobTitle = request.JobTitle
-
-                    },
-
-                "business-analysts" =>
-
-                    new BusinessAnalyst
-
-                    {
-
-                        StaffName = request.StaffName.Trim()
-
-                    },
-
-                _ => null
-
-            };
-
+        return staff is null ? NotFound() : Ok(staff);
     }
 
-    public class StaffRequest
-
+    [HttpPost("{category}")]
+    public async Task<IActionResult> Create(
+        string category,
+        [FromBody] StaffRequest request,
+        CancellationToken cancellationToken)
     {
+        var set = GetSet(category);
+        if (set is null)
+        {
+            return NotFound("Unknown staff category.");
+        }
 
-        public string StaffName { get; set; } = string.Empty;
+        var staffName = request.GetStaffName();
+        if (string.IsNullOrWhiteSpace(staffName))
+        {
+            return BadRequest("Staff name is required.");
+        }
 
-        public string? JobTitle { get; set; }
+        var entity = CreateEntity(category, staffName);
+        if (entity is null)
+        {
+            return NotFound("Unknown staff category.");
+        }
 
+        dbContext.Add(entity);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        var id = (int)dbContext.Entry(entity).Property("StaffId").CurrentValue!;
+        return CreatedAtAction(nameof(GetById), new { category, id }, entity);
     }
 
+    [HttpPut("{category}/{id:int}")]
+    public async Task<IActionResult> Update(
+        string category,
+        int id,
+        [FromBody] StaffRequest request,
+        CancellationToken cancellationToken)
+    {
+        var set = GetSet(category);
+        if (set is null)
+        {
+            return NotFound("Unknown staff category.");
+        }
+
+        var staffName = request.GetStaffName();
+        if (string.IsNullOrWhiteSpace(staffName))
+        {
+            return BadRequest("Staff name is required.");
+        }
+
+        var entity = await set.FirstOrDefaultAsync(
+            item => EF.Property<int>(item, "StaffId") == id,
+            cancellationToken);
+
+        if (entity is null)
+        {
+            return NotFound();
+        }
+
+        dbContext.Entry(entity).Property("StaffName").CurrentValue = staffName.Trim();
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return Ok(entity);
+    }
+
+    [HttpDelete("{category}/{id:int}")]
+    public async Task<IActionResult> Delete(string category, int id, CancellationToken cancellationToken)
+    {
+        var set = GetSet(category);
+        if (set is null)
+        {
+            return NotFound("Unknown staff category.");
+        }
+
+        var entity = await set.FirstOrDefaultAsync(
+            item => EF.Property<int>(item, "StaffId") == id,
+            cancellationToken);
+
+        if (entity is null)
+        {
+            return NotFound();
+        }
+
+        dbContext.Remove(entity);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return NoContent();
+    }
+
+    private async Task<IActionResult> GetAll(string category, CancellationToken cancellationToken)
+    {
+        var set = GetSet(category);
+        if (set is null)
+        {
+            return NotFound("Unknown staff category.");
+        }
+
+        var items = await set.AsNoTracking().ToListAsync(cancellationToken);
+        return Ok(items);
+    }
+
+    private IQueryable<object>? GetSet(string category) =>
+        category.ToLowerInvariant() switch
+        {
+            "cmd-research-analysts" => dbContext.CMDResearchAnalystStaff.Cast<object>(),
+            "cmds-staff" => dbContext.CMDsStaff.Cast<object>(),
+            "medical-policy-specialists" => dbContext.MedicalPolicySpecialists.Cast<object>(),
+            "medical-research-consultants" => dbContext.MedicalResearchConsultants.Cast<object>(),
+            "nurses-staff" => dbContext.NursesStaff.Cast<object>(),
+            "pricing-staff" => dbContext.PricingStaff.Cast<object>(),
+            "business-analysts" => dbContext.BusinessAnalysts.Cast<object>(),
+            _ => null
+        };
+
+    private static object? CreateEntity(string category, string staffName) =>
+        category.ToLowerInvariant() switch
+        {
+            "cmd-research-analysts" => new CMDResearchAnalystStaff { StaffName = staffName.Trim() },
+            "cmds-staff" => new CMDsStaff { StaffName = staffName.Trim() },
+            "medical-policy-specialists" => new MedicalPolicySpecialist { StaffName = staffName.Trim() },
+            "medical-research-consultants" => new MedicalResearchConsultant { StaffName = staffName.Trim() },
+            "nurses-staff" => new NursesStaff { StaffName = staffName.Trim() },
+            "pricing-staff" => new PricingStaff { StaffName = staffName.Trim() },
+            "business-analysts" => new BusinessAnalyst { StaffName = staffName.Trim() },
+            _ => null
+        };
+
+    public sealed record StaffRequest
+    {
+        public string? StaffName { get; init; }
+
+        public string? StaName { get; init; }
+
+        internal string? GetStaffName() =>
+            !string.IsNullOrWhiteSpace(StaName) ? StaName : StaffName;
+    }
 }
