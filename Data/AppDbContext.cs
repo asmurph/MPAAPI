@@ -11,6 +11,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<CaseFileVersion> CaseFileVersions => Set<CaseFileVersion>();
     public DbSet<CaseSubmissionHistory> CaseSubmissionHistory => Set<CaseSubmissionHistory>();
     public DbSet<CaseWorkPortion> CaseWorkPortions => Set<CaseWorkPortion>();
+    public DbSet<CMDResearchAnalystStaff> CMDResearchAnalystStaff => Set<CMDResearchAnalystStaff>();
+    public DbSet<CMDsStaff> CMDsStaff=> Set<CMDsStaff>();
+    public DbSet<MedicalPolicySpecialist> MedicalPolicySpecialists => Set<MedicalPolicySpecialist>();
+    public DbSet<MedicalResearchConsultant> MedicalResearchConsultants => Set<MedicalResearchConsultant>();
+    public DbSet<NursesStaff> NursesStaff => Set<NursesStaff>();
+    public DbSet<PricingStaff> PricingStaff => Set<PricingStaff>();
+    public DbSet<BusinessAnalyst> BusinessAnalysts => Set<BusinessAnalyst>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
