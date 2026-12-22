@@ -43,15 +43,29 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         });
 
         modelBuilder.Entity<CaseWorkPortion>(entity =>
-        {
-            entity.ToTable("CaseWorkPortions", "dbo");
-            entity.HasKey(x => new { x.CaseId, x.PortionNumber });
-            entity.HasOne<CaseRecord>()
-                .WithMany(x => x.WorkPortions)
-                .HasForeignKey(x => x.CaseId);
-            entity.Property(x => x.AssignedTeam).HasMaxLength(200);
-            entity.Property(x => x.AssignedStaff).HasMaxLength(200);
-        });
+
+{
+
+    entity.ToTable("CaseWorkPortions", "dbo");
+    entity.HasKey(x => new
+    {
+        x.CaseId,
+        x.PortionNumber
+    });
+    entity.HasOne<CaseRecord>()
+        .WithMany(x => x.WorkPortions)
+        .HasForeignKey(x => x.CaseId);
+    entity.Property(x => x.WorkPortionName)
+        .HasMaxLength(200);
+    entity.Property(x => x.Applicability)
+        .HasMaxLength(50);
+    entity.Property(x => x.AssignedTeam)
+        .HasMaxLength(200);
+    entity.Property(x => x.AssignedStaff)
+        .HasMaxLength(200);
+    entity.Property(x => x.Dependency)
+        .HasMaxLength(200);
+});
 
         modelBuilder.Entity<CaseVersion>(entity =>
         {

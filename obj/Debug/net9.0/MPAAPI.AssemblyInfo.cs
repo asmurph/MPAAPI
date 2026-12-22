@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MPAAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+19968d9c9d7baee861e027953d8f99bee5c1578c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1bf446577d72c4c9c105c734f38dd1567f20505")]
 [assembly: System.Reflection.AssemblyProductAttribute("MPAAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MPAAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

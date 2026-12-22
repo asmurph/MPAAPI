@@ -1767,6 +1767,14 @@
             "type": "integer",
             "format": "int32"
           },
+          "workPortionName": {
+            "type": "string",
+            "nullable": true
+          },
+          "applicability": {
+            "type": "string",
+            "nullable": true
+          },
           "assignedTeam": {
             "type": "string",
             "nullable": true
@@ -1778,6 +1786,10 @@
           "dueDate": {
             "type": "string",
             "format": "date",
+            "nullable": true
+          },
+          "dependency": {
+            "type": "string",
             "nullable": true
           }
         },
